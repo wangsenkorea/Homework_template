@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="몸의 신호 — 공부 중 몸의 변화를 살펴보는 인터랙티브 웹앱 프로젝트 기록">
+  <title>몸의 신호 — Documentation</title>
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body>
+  <main class="document">
+    <nav class="top-nav" aria-label="페이지 이동">
+      <a href="../../index.html">← 과제 아카이브</a>
+      <span>INTERACTIVE DESIGN 2 · FINAL PROJECT</span>
+    </nav>
+
+    <header class="hero">
+      <p class="overline">FINAL PROJECT / DOCUMENTATION</p>
+      <h1>몸의 신호</h1>
+      <p class="hero-line">공부하는 동안, 변하는 나의 몸을 기록하다.</p>
+      <p class="hero-deck">자세를 평가하기보다, 학습 중 몸의 변화를 알아차릴 수 있도록 돕는 작은 웹앱.</p>
+      <p class="byline">WANG SEN <span>·</span> INTERACTIVE DESIGN 2</p>
+      <div class="hero-art" role="img" aria-label="몸의 신호 프로젝트 대표 화면을 넣을 자리">
+        <span>대표 화면 캡처를 여기에 추가해 주세요</span>
+      </div>
+    </header>
+
+    <section class="section intro-grid" aria-labelledby="concept-heading">
+      <div>
+        <p class="section-index">01 / CONCEPT &amp; TARGET</p>
+        <h2 id="concept-heading">가까운 사람의 공부 시간을 살피다</h2>
+      </div>
+      <div class="copy">
+        <p>몸의 신호는 공부할 때 책상에 기대거나 엎드리는 습관이 있는 나의 동생을 위해 만든 자세 관찰 웹앱이다. 공부가 길어질수록 자신도 모르게 달라지는 몸의 상태를 부담 없이 알아차리도록 돕고 싶었다.</p>
+        <p>카메라가 자세 변화를 기록하고, 작은 캐릭터가 곁에서 응원한다. 앱은 자세를 점수화하거나 교정하지 않고, 한 번의 공부 시간 동안 실제로 감지한 변화를 보여 준다.</p>
+        <p class="goal-statement"><strong>목표 문장</strong><br>이 앱을 통해 동생이 혼자 공부하는 동안 몸의 변화를 알아차리고, 필요할 때 스스로 잠시 쉬거나 공부를 이어갈 수 있을 것 같다.</p>
+      </div>
+    </section>
+
+    <section class="section context-grid" aria-labelledby="context-heading">
+      <div>
+        <p class="section-index">02 / CONTEXT</p>
+        <h2 id="context-heading">집 책상 앞에서, 혼자 공부할 때</h2>
+      </div>
+      <div class="context-card">
+        <p>동생이 집 책상 앞에서 혼자 공부를 시작한다. 노트북 화면에 머리와 어깨가 보이도록 앉고 웹앱을 켜 둔다. 오래 앉아 있거나 자세가 달라지는 동안 앱이 조용히 기록하고, 필요하면 손바닥 동작으로 잠깐 멈춘다. 공부를 마치면 그날의 기록을 돌아본다.</p>
+        <div class="context-flow" aria-label="사용 흐름">
+          <span>책상 앞에 앉기</span><b>→</b><span>몸의 변화 기록</span><b>→</b><span>필요할 때 쉬기</span><b>→</b><span>기록 돌아보기</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="interaction-heading">
+      <p class="section-index">03 / BODY INPUT &amp; INTERACTION</p>
+      <h2 id="interaction-heading">몸으로 조작하고, 한 세션을 돌아보다</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-number">01</span>
+          <h3>카메라로 자세 변화 기록</h3>
+          <p>MoveNet이 머리와 어깨의 위치 변화를 살펴 자연스러운 자세, 앞으로 기울임, 엎드림, 자리 비움을 추정한다. 기준점이 부족한 시간은 네 상태에 억지로 넣지 않는다.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <h3>손바닥으로 잠깐 멈추기</h3>
+          <p>화면 위쪽에 손바닥을 펴고 약 2초 유지하면 기록을 멈추거나 다시 시작한다. 화면 버튼으로도 같은 기능을 사용할 수 있다.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <h3>캐릭터가 곁에서 응원</h3>
+          <p>선택형 동행 모드에서 캐릭터의 짧은 메시지와 음성 안내를 사용할 수 있다. 음성은 언제든 끌 수 있다.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number">04</span>
+          <h3>이번 공부 기록으로 마무리</h3>
+          <p>학습이 끝나면 상태별 시간과 비율, 시간축, 변화 횟수, 가장 오래 이어진 상태를 확인한다. 기록은 현재 버전에서 세션 간 저장·비교하지 않는다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="screens-heading">
+      <p class="section-index">04 / SELECTED SCREENS</p>
+      <h2 id="screens-heading">화면과 사용 흐름</h2>
+      <p class="section-lead">실제 앱에서 캡처한 화면을 아래 자리에 넣어 주세요. 시작 화면, 실시간 자세 기록 화면, 종료 보고서 화면을 우선 추천한다.</p>
+      <div class="screens-grid">
+        <figure class="screen-slot"><div><strong>01</strong><span>시작 화면 캡처</span></div><figcaption>공부 시간을 고르고 카메라 분석을 시작한다.</figcaption></figure>
+        <figure class="screen-slot"><div><strong>02</strong><span>실시간 화면 캡처</span></div><figcaption>현재 상태와 시간축, 선택형 동행 모드를 보여 준다.</figcaption></figure>
+        <figure class="screen-slot"><div><strong>03</strong><span>보고서 화면 캡처</span></div><figcaption>한 번의 학습 세션에서 실제 감지한 내용을 요약한다.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section feedback-section" aria-labelledby="feedback-heading">
+      <p class="section-index">05 / FEEDBACK &amp; ITERATION</p>
+      <h2 id="feedback-heading">피드백을 반영한 변화</h2>
+      <p class="section-lead">11/24 동료 피드백을 들은 뒤, 동생에게 실제로 맞는 사용 방식과 받은 의견을 기준으로 기능을 계속 조정했다. 아래 문장은 당시 의견의 주제를 요약한 것이며, 누군가의 말을 그대로 옮긴 인용문은 아니다.</p>
+      <div class="feedback-row"><span>11/24 · 대상을 더 구체적으로 설정</span><p><strong>피드백 주제</strong> 누구에게나 맞는 일반적인 자세 교정 앱보다, 집에서 혼자 공부하며 책상에 기대거나 엎드리는 동생의 습관과 상황을 중심에 둘 필요가 있었다. <strong>반영한 수정</strong> 동생을 명확한 사용자로 정하고, 실제 공부 시간에 켜 두는 흐름과 동생의 초기 자세를 기준으로 한 개인별 참고값을 설계했다.</p></div>
+      <div class="feedback-row"><span>11/24 · 어린 사용자에게 부담 없는 안내</span><p><strong>피드백 주제</strong> 자세가 달라질 때 차갑게 경고하는 방식은 어린 동생에게 부담스럽거나 잔소리처럼 느껴질 수 있다. 혼자 공부하는 시간에도 격려와 집중을 도울 장치가 필요했다. <strong>반영한 수정</strong> 일정 시간 자세 변화가 이어질 때 부드러운 알림을 보여 주고, 동행 모드에 캐릭터 메시지와 선택형 음성 안내를 더했다. 집중 시간을 설정하고 남은 시간과 종료 시점을 알 수 있도록 했다.</p></div>
+      <div class="feedback-row"><span>11/24 · 일시정지 시간을 투명하게 기록</span><p><strong>피드백 주제</strong> 동생이 기록을 멈춘 시간이 실제 공부 시간에 섞이면 학습량을 정확히 돌아보기 어렵다. 멈춘 시간도 확인할 수 있어야 한다. <strong>반영한 수정</strong> 일시정지 구간을 별도로 기록해 보고서에서 확인할 수 있게 하고, 실제 공부 시간과 몸 상태 비율에서는 제외했다. 따라서 멈춘 시간이 공부 시간으로 합산되지 않는다.</p></div>
+      <div class="feedback-row"><span>11/24 · 결과를 더 세밀하게 돌아보기</span><p><strong>피드백 주제</strong> 세션 종료 후 단순히 총 공부 시간만 보여 주면, 그날 몸 상태가 어떻게 바뀌었는지 동생이 스스로 돌아보기 어렵다. <strong>반영한 수정</strong> 상태별 누적 시간과 비율, 시간축과 변화 추이, 상태 전환 횟수, 자리 비움 횟수, 가장 오래 이어진 상태를 추가했다. 판단할 수 없는 구간과 일시정지 구간도 네 가지 몸 상태와 분리했다.</p></div>
+      <div class="feedback-row"><span>11/24 · 실제 촬영 환경과 개인 기준에 맞추기</span><p><strong>피드백 주제</strong> 카메라 각도나 가림 때문에 키포인트가 불완전할 수 있고, 한 가지 고정 자세 기준만으로는 동생의 몸과 촬영 환경을 충분히 반영하지 못한다. <strong>반영한 수정</strong> 초기 유효 자세를 개인 참고값으로 삼고, 머리와 어깨가 보이는 조건을 중심으로 판단하도록 했다. 키포인트가 불충분한 구간은 자연스러운 자세로 단정하지 않으며, 인식의 한계도 Documentation에 설명했다.</p></div>
+      <div class="feedback-row"><span>11/24 · 동행 캐릭터의 상태별 반응</span><p><strong>피드백 주제</strong> 어린 동생이 앱의 안내를 부담스럽지 않게 받아들이려면, 캐릭터 반응도 현재 상황과 연결되어야 했다. <strong>반영한 수정</strong> 평상시와 자세 안내는 투명 배경의 나이룽 이미지를 사용하고, 인사·격려·자세 알림에는 상황에 맞는 기존 나이룽 APNG 동작을 연결해 말풍선과 함께 상태를 알아보기 쉽게 했다.</p></div>
+    </section>
+
+    <section class="section video-section" aria-labelledby="video-heading">
+      <p class="section-index">06 / REAL USE VIDEO</p>
+      <h2 id="video-heading">실제 공부 장면과 화면 기록</h2>
+      <p>기존 1분 26초 영상은 앱 화면 녹화 중심이다. 제출용 영상에는 제3자 시점으로 동생과 책상, 노트북을 보여 주는 장면과 동생의 시점에서 손동작·앱 조작을 자세히 보여 주는 장면, 앱 화면 녹화를 번갈아 편집해 실제 사용 상황이 드러나게 한다. 편집본을 온라인에 올리고 열리는 링크를 연결한다.</p>
+      <div class="video-slot"><strong>실사용 영상 링크를 여기에 추가해 주세요</strong><span>외부 시점의 사용 장면 + 화면 녹화 · 편집본</span></div>
+    </section>
+
+    <section class="section limits-grid" aria-labelledby="limits-heading">
+      <div>
+        <p class="section-index">07 / PRIVACY &amp; LIMITS</p>
+        <h2 id="limits-heading">기록의 범위</h2>
+      </div>
+      <div class="copy">
+        <p>카메라 화면은 브라우저 안에서 처리하며 영상 파일로 저장하거나 업로드하지 않는다. 학습 종료 시 카메라 스트림을 멈춘다. 자세 구분은 2차원 키포인트 기반 추정이므로 카메라 각도, 조명, 가림에 따라 달라질 수 있다.</p>
+        <p>이 작품은 몸의 변화를 알아차리기 위한 인터랙션이며 의료 진단이나 자세 교정 도구가 아니다. 자세 판단에 사용되는 모델은 처음 실행할 때 CDN에서 불러온다.</p>
+      </div>
+    </section>
+
+    <p class="source-note">캐릭터 애니메이션 출처: <a href="https://store.line.me/stickershop/product/25580718/zh-Hant">LINE STORE 「奶龍官方新春貼圖」</a> · ©Nailoong / Licensed by Medialink.</p>
+
+    <aside class="draft-banner" role="status">
+      제출 전 보완 필요: 시작·실시간·보고서 화면 캡처 3장, 피드백 요약 사실 확인, 제3자 시점·사용자 시점·앱 화면 녹화를 교차 편집한 실사용 영상 링크, 공개 접근 가능한 웹앱 링크 확인. 모두 반영한 뒤 Documentation을 PDF로 저장하세요.
+    </aside>
+
+    <footer class="footer">
+      <span>몸의 신호 · WANG SEN · INTERACTIVE DESIGN 2</span>
+      <a href="../../index.html">과제 아카이브로 돌아가기</a>
+    </footer>
+    <div class="print-only print-link">
+      <strong>WEB APP LINK</strong>
+      <a href="./">https://wangsenkorea.github.io/Homework_template/p5/기말과제/</a>
+      <small>PDF 제출용 링크입니다. 온라인 Documentation 페이지에는 표시하지 않습니다.</small>
+    </div>
+  </main>
+</body>
+</html>

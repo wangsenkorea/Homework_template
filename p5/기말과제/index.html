@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="몸의 신호는 공부하는 동안의 자세 변화를 기록하고, 한 번의 학습 세션을 시각적인 보고서로 보여주는 인터랙티브 프로젝트입니다.">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="robots" content="noindex">
+  <title>몸의 신호</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="p5.min.js"></script>
+  <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="몸의 신호 홈">
+        <span class="brand-mark" aria-hidden="true">ㅁ</span>
+        <span>몸의 신호</span>
+      </a>
+      <span class="privacy-note"><span class="privacy-dot"></span>영상은 기기 안에서만 처리돼요</span>
+        <div class="language-switch global-language-switch" role="group" aria-label="언어">
+        <button type="button" data-language="zh" aria-pressed="false">中文</button><span aria-hidden="true">|</span>
+        <button type="button" data-language="ko" aria-pressed="true">한국어</button>
+      </div>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <p class="eyebrow">몸의 신호</p>
+      <h1>공부하는 동안<br>변하는 나의 몸을 기록하다.</h1>
+      <p class="welcome-copy">자세를 평가하지 않고, 공부하는 동안 몸이 어떻게 변하는지 조용히 기록해요.</p>
+      <details class="app-guide" open>
+        <summary>앱 소개 · 처음 사용하는 방법</summary>
+        <div class="app-guide-content">
+          <p class="app-guide-intro">공부 중 몸의 변화를 기록하고 한 번의 학습이 끝난 뒤 함께 돌아보는 앱이에요. 자세를 평가하거나 건강을 진단하지 않아요.</p>
+          <ol class="app-guide-steps">
+            <li><strong>시작하기</strong><span>‘학습 시작’을 누르고 카메라 사용을 허용해요. 학습 시간은 들어간 뒤 오른쪽 위에서 설정할 수 있어요.</span></li>
+            <li><strong>화면에 앉기</strong><span>머리와 적어도 한쪽 어깨가 화면에 보이도록 앉아 주세요. 카메라가 자세 변화를 기록해요.</span></li>
+            <li><strong>몸으로 조작하기</strong><span>화면 위쪽에 손바닥을 펴고 2초 유지하면 일시정지·다시 시작할 수 있어요. 동행 모드와 부드러운 알림은 필요할 때 사용해요.</span></li>
+            <li><strong>기록 돌아보기</strong><span>끝나면 상태별 시간과 변화 요약을 확인해요. 일시정지 시간은 실제 학습 시간에 포함되지 않아요.</span></li>
+          </ol>
+          <p class="app-guide-privacy">카메라 영상은 기기 안에서 처리되며, 영상 파일로 저장하거나 업로드하지 않아요.</p>
+        </div>
+      </details>
+      <button id="start-button" class="button button-primary button-large" type="button">학습 시작</button>
+      <p class="permission-note">시작하면 카메라 권한을 요청해요. 별도의 자세 교정이나 수동 보정은 필요하지 않아요.</p>
+      <p id="welcome-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section id="study" class="study-view" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">학습 중</p>
+          <h1>지금의 몸 상태</h1>
+        </div>
+        <div class="study-header-tools">
+          <div class="study-countdown-pill"><span id="study-countdown-label">남은 시간</span><strong id="study-countdown">시간 제한 없음</strong></div>
+          <label class="duration-quick-picker"><span>시간 설정</span>
+            <select id="study-duration-live">
+              <option value="0" selected>시간 제한 없음</option><option value="30">30분</option><option value="60">1시간</option>
+              <option value="90">1시간 30분</option><option value="120">2시간</option>
+            </select>
+          </label>
+          <div class="camera-indicator"><span class="live-dot"></span><span id="camera-status">카메라 연결 중</span></div>
+        </div>
+      </div>
+
+      <div class="dashboard">
+        <section class="camera-card card" aria-label="실시간 카메라 화면">
+          <div class="card-heading">
+            <div>
+              <h2>실시간 화면</h2>
+              <p id="analysis-status">카메라와 자세 분석을 준비하고 있어요.</p>
+            </div>
+            <span id="keypoint-count" class="keypoint-count">인식 지점 --/17</span>
+            <label class="toggle-control">
+              <input id="skeleton-toggle" type="checkbox" checked>
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>뼈대 표시</span>
+            </label>
+          </div>
+          <div id="camera-stage" class="camera-stage">
+            <div id="camera-placeholder" class="camera-placeholder">
+              <span class="placeholder-icon" aria-hidden="true">◉</span>
+              <span>카메라 화면을 준비하고 있어요</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="status-column" aria-label="학습 상태">
+          <article class="current-card card">
+            <p class="eyebrow">현재 상태</p>
+            <div class="state-row">
+              <span id="state-icon" class="state-icon" aria-hidden="true">·</span>
+              <h2 id="current-state">카메라 연결 중</h2>
+            </div>
+            <p id="state-duration" class="state-duration">--:--</p>
+            <p id="state-message" class="state-message">화면 안에 편하게 앉아 있으면 자동으로 몸의 기준을 살펴봐요.</p>
+          </article>
+          <div class="metric-grid">
+            <article class="metric-card card">
+              <span class="metric-label">공부한 시간</span>
+              <strong id="total-time">00:00</strong>
+            </article>
+            <article class="metric-card card">
+              <span class="metric-label">몸 상태 변화</span>
+              <strong><span id="state-change-count">0</span><small>회</small></strong>
+            </article>
+          </div>
+          <article class="posture-chart card">
+            <div class="chart-heading">
+              <h2>이번 학습 자세 비율</h2>
+              <div class="chart-meta">
+                <span id="chart-total">인식된 시간 기준</span>
+                <span class="chart-away-count">자리 비움 <strong id="away-count">0</strong>회</span>
+              </div>
+            </div>
+            <div id="posture-bars" class="posture-bars">
+              <div class="posture-row" data-state="natural">
+                <div class="posture-row-heading">
+                  <span>자연스러운 자세</span>
+                  <span><strong id="chart-natural-time">00:00</strong><b id="chart-natural-percent">0%</b></span>
+                </div>
+                <div class="posture-track"><span id="chart-natural-bar"></span></div>
+              </div>
+              <div class="posture-row" data-state="slouch">
+                <div class="posture-row-heading">
+                  <span>구부정한 자세</span>
+                  <span><strong id="chart-slouch-time">00:00</strong><b id="chart-slouch-percent">0%</b></span>
+                </div>
+                <div class="posture-track"><span id="chart-slouch-bar"></span></div>
+              </div>
+              <div class="posture-row" data-state="lie">
+                <div class="posture-row-heading">
+                  <span>엎드린 자세</span>
+                  <span><strong id="chart-lie-time">00:00</strong><b id="chart-lie-percent">0%</b></span>
+                </div>
+                <div class="posture-track"><span id="chart-lie-bar"></span></div>
+              </div>
+              <div class="posture-row" data-state="away">
+                <div class="posture-row-heading">
+                  <span>자리 비움</span>
+                  <span><strong id="chart-away-time">00:00</strong><b id="chart-away-percent">0%</b></span>
+                </div>
+                <div class="posture-track"><span id="chart-away-bar"></span></div>
+              </div>
+            </div>
+            <section class="study-timeline" aria-label="몸 상태 변화 시간축">
+              <div class="timeline-card-heading">
+                <div>
+                  <h2>몸 상태 변화</h2>
+                  <p>구간을 가리키면 시간을 확인할 수 있어요.</p>
+                </div>
+                <span id="study-change-label">0회 변화</span>
+              </div>
+              <div class="timeline-range">
+                <time id="study-time-start">--:--</time>
+                <time id="study-time-end">기록 중</time>
+              </div>
+              <div id="study-timeline-track" class="timeline-track" role="group" aria-label="이번 학습의 몸 상태 시간축"></div>
+              <p id="study-timeline-empty" class="timeline-empty">상태 변화 기록이 쌓이면 표시돼요.</p>
+              <ul class="timeline-legend" aria-label="몸 상태 색상 안내">
+                <li data-state="natural">자연스러운 자세</li>
+                <li data-state="slouch">구부정한 자세</li>
+                <li data-state="lie">엎드린 자세</li>
+                <li data-state="away">자리 비움</li>
+                <li data-state="paused">일시정지</li>
+              </ul>
+            </section>
+            <p class="chart-note">자세가 확인되지 않은 시간은 비율에서 제외돼요.</p>
+          </article>
+        </section>
+      </div>
+
+      <footer class="controls">
+        <p id="session-hint">카메라 화면 위쪽 절반에 손바닥을 펴고 2초 유지하면 기록을 멈추거나 다시 시작해요.</p>
+        <div class="button-row">
+          <button id="companion-open" class="button button-secondary" type="button">동행 모드</button>
+          <button id="pause-button" class="button button-secondary" type="button">기록 일시정지</button>
+          <button id="end-button" class="button button-end" type="button">학습 종료</button>
+        </div>
+      </footer>
+      <p id="study-error" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <section id="companion" class="companion-view" hidden aria-label="동행 모드">
+      <div class="companion-controls companion-top-controls">
+        <div class="language-switch" role="group" aria-label="언어">
+          <button type="button" data-language="zh" aria-pressed="false">中文</button><span aria-hidden="true">|</span>
+          <button type="button" data-language="ko" aria-pressed="true">한국어</button>
+        </div>
+        <button id="voice-toggle" class="companion-small-button" type="button" aria-pressed="true">음성 켜짐</button>
+      </div>
+      <div class="companion-scene">
+        <div class="companion-cloud cloud-one" aria-hidden="true"></div><div class="companion-cloud cloud-two" aria-hidden="true"></div>
+        <p id="companion-bubble" class="companion-bubble" aria-live="polite"></p>
+        <div id="companion-character" class="companion-character" data-mood="idle" role="img" aria-label="奶龙">
+          <img class="nailong-image" src="nailong-everyday.png" data-still="nailong-everyday.png" alt="">
+        </div><div class="companion-ground" aria-hidden="true"></div>
+      </div>
+      <div class="companion-bottom-bar"><div class="companion-time-group"><span id="companion-time" class="companion-time">00:00</span>
+        <span class="companion-remaining"><span id="companion-countdown-label">남은 시간</span><strong id="companion-countdown">시간 제한 없음</strong></span>
+        <label class="companion-duration-picker"><span>시간 설정</span>
+          <select id="companion-duration-select">
+            <option value="0" selected>시간 제한 없음</option><option value="30">30분</option><option value="60">1시간</option>
+            <option value="90">1시간 30분</option><option value="120">2시간</option>
+          </select>
+        </label></div>
+        <div class="companion-actions"><button id="companion-pause" class="companion-small-button" type="button">暂停学习</button>
+          <button id="companion-exit" class="companion-small-button companion-exit" type="button">退出陪伴</button></div>
+      </div>
+    </section>
+
+    <aside id="mini-companion" class="mini-companion" hidden aria-live="polite">
+      <div id="mini-companion-character" class="mini-companion-character" data-mood="idle" role="img" aria-label="奶龙">
+        <img class="nailong-image" src="nailong-everyday.png" data-still="nailong-everyday.png" alt="">
+      </div>
+      <p id="mini-companion-bubble" class="mini-companion-bubble"></p>
+    </aside>
+
+    <section id="report" class="report-view" hidden>
+      <section id="report-companion-screen" class="report-companion-screen">
+        <p class="eyebrow" id="report-companion-eyebrow">오늘의 공부를 마쳤어</p>
+        <div id="report-nailong-character" class="report-nailong-character" data-mood="happy" role="img" aria-label="奶龙">
+          <img class="nailong-image" src="nailong-greeting.png" data-still="nailong-everyday.png" alt="">
+        </div>
+        <p id="report-companion-message" class="report-companion-message" aria-live="polite"></p>
+        <button id="report-view-full" class="button button-primary" type="button">전체 학습 기록 보기</button>
+      </section>
+      <div id="report-full-content" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">학습 결과</p>
+          <h1>오늘의 몸 기록</h1>
+          <p id="report-date" class="report-date"></p>
+        </div>
+        <button id="restart-button" class="button button-primary" type="button">새 학습 시작</button>
+      </div>
+      <article class="report-summary card">
+        <div>
+          <span class="metric-label">총 공부 시간</span>
+          <strong id="report-total">00:00</strong>
+        </div>
+        <p id="report-text"></p>
+      </article>
+      <div class="report-highlights">
+        <article class="report-highlight card">
+          <span class="metric-label">몸 상태 변화</span>
+          <strong><span id="report-change-count">0</span><small>회</small></strong>
+        </article>
+        <article class="report-highlight card">
+          <span class="metric-label">가장 오래 이어진 상태</span>
+          <strong id="report-longest-state">기록 없음</strong>
+          <span id="report-longest-duration" class="report-highlight-detail">--:--</span>
+        </article>
+        <article class="report-highlight card">
+          <span class="metric-label">자리 비움</span>
+          <strong><span id="report-away-count">0</span><small>회</small></strong>
+        </article>
+      </div>
+      <section class="report-section">
+        <div class="report-section-heading">
+          <h2>몸의 상태</h2>
+          <span id="recognized-total"></span>
+        </div>
+        <div id="report-stats" class="report-stats"></div>
+      </section>
+      <section class="report-section">
+        <div class="report-section-heading">
+          <h2>몸 상태 흐름</h2>
+          <span>실제로 감지된 상태만 표시해요</span>
+        </div>
+        <div class="report-visualizations">
+          <article class="report-chart-card card">
+            <h3>몸 상태 비율</h3>
+            <div class="pie-layout">
+              <div id="report-pie-chart" class="pie-chart"></div>
+              <ul id="report-pie-legend" class="pie-legend"></ul>
+            </div>
+          </article>
+          <article class="report-chart-card card">
+            <h3>시간에 따른 상태 변화</h3>
+            <p class="report-chart-note">세로축은 상태 구분이며, 건강 상태나 피로도를 뜻하지 않아요.</p>
+            <div id="report-trend-chart" class="trend-chart"></div>
+          </article>
+        </div>
+      </section>
+      <section class="report-section">
+        <div class="report-section-heading">
+          <h2>상태 변화 기록</h2>
+          <span>이번 학습에서 감지된 기록</span>
+        </div>
+        <article class="report-timeline-card card">
+          <div class="timeline-range">
+            <time id="report-time-start">--:--</time>
+            <time id="report-time-end">--:--</time>
+          </div>
+          <div id="report-timeline-track" class="timeline-track" role="group" aria-label="학습 중 몸 상태 시간축"></div>
+          <p id="report-timeline-empty" class="timeline-empty">기록된 몸 상태가 없어 시간축을 표시할 수 없어요.</p>
+          <ul class="timeline-legend" aria-label="몸 상태 색상 안내">
+            <li data-state="natural">자연스러운 자세</li>
+            <li data-state="slouch">구부정한 자세</li>
+            <li data-state="lie">엎드린 자세</li>
+            <li data-state="away">자리 비움</li>
+            <li data-state="paused">일시정지</li>
+          </ul>
+        </article>
+        <ol id="timeline" class="timeline"></ol>
+      </section>
+      <p class="report-footnote">자세를 확인하지 못한 시간과 일시정지 시간은 네 가지 몸 상태 비율에서 제외했어요.</p>
+      </div>
+    </section>
+
+    <dialog id="time-up-dialog" class="time-up-dialog" aria-labelledby="time-up-heading">
+      <div class="time-up-content">
+        <div class="language-switch time-up-language" role="group" aria-label="언어">
+          <button type="button" data-language="zh" aria-pressed="false">中文</button><span aria-hidden="true">|</span>
+          <button type="button" data-language="ko" aria-pressed="true">한국어</button>
+        </div>
+        <div id="time-up-character" class="time-up-character" data-mood="happy" role="img" aria-label="奶龙">
+          <img class="nailong-image" src="nailong-encourage.png" data-still="nailong-everyday.png" alt="">
+        </div>
+        <p class="eyebrow" id="time-up-heading">집중 시간이 끝났어</p>
+        <p id="time-up-message" class="time-up-message"></p>
+        <p id="time-up-hint" class="time-up-hint">계속하면 선택한 시간만큼 더 공부해요.</p>
+        <div class="time-up-actions">
+          <button id="time-up-continue" class="button button-primary" type="button">계속 공부하기</button>
+          <button id="time-up-finish" class="button button-secondary" type="button">학습 마치기</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="gesture-progress" class="gesture-progress" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <div class="gesture-progress-card">
+        <div class="gesture-progress-ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle class="gesture-progress-track" cx="60" cy="60" r="52"></circle>
+            <circle id="gesture-progress-circle" class="gesture-progress-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span id="gesture-progress-countdown" class="gesture-progress-countdown" aria-hidden="true">2.0</span>
+        </div>
+        <p id="gesture-progress-title" class="gesture-progress-title"></p>
+        <p class="gesture-progress-help">카메라 화면 위쪽 절반에 손바닥을 펴고 그대로 유지해 주세요.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="pose.js"></script>
+  <script src="hand.js"></script>
+  <script src="session.js"></script>
+  <script src="language.js"></script>
+  <script src="companion.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
