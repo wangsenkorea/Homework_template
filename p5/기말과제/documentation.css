@@ -50,7 +50,7 @@ a { color: inherit; }
 .hero-deck { max-width: 680px; margin: 10px 0 0; color: var(--muted); font-size: 16px; }
 .byline { margin: 26px 0 34px; color: #859084; font-size: 11px; font-weight: 700; letter-spacing: .15em; }
 .byline span { padding: 0 8px; color: var(--accent); }
-.hero-preview { min-width: 0; margin: 0; }
+.hero-preview { width: min(100%, 420px); min-width: 0; justify-self: end; margin: 0; }
 .hero-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 16px 38px rgba(39,50,41,.09); }
 .hero-preview figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: right; }
 
