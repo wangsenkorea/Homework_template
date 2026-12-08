@@ -25,7 +25,7 @@ const STATE_COLORS = {
   paused: "#c5c9c2"
 };
 const SVG_NS = "http://www.w3.org/2000/svg";
-const VISIBLE_POINT_THRESHOLD = 0.05;
+const VISIBLE_POINT_THRESHOLD = 0.15;
 const BODY_COLORS = {
   head: [0, 245, 55],
   leftArm: [0, 171, 255],
@@ -95,6 +95,7 @@ function setup() {
   ui.reportFullContent = document.getElementById("report-full-content");
   ui.reportCompanionMessage = document.getElementById("report-companion-message");
   ui.startButton = document.getElementById("start-button");
+  ui.modelReadiness = document.getElementById("model-readiness");
   ui.durationSelects = [document.getElementById("study-duration-live"), document.getElementById("companion-duration-select")];
   ui.studyCountdown = document.getElementById("study-countdown");
   ui.companionCountdown = document.getElementById("companion-countdown");
@@ -146,6 +147,19 @@ function setup() {
 
   ui.startButton.addEventListener("click", startSession);
   ui.startButton.addEventListener("click", () => Companion.unlockAudio(), { capture: true });
+  ui.startButton.disabled = true;
+  ui.modelReadiness.hidden = false;
+  ui.modelReadiness.textContent = AppLanguage.text("자세·손 인식 도구를 미리 준비하고 있어요. 준비되면 시작할 수 있어요.");
+  Promise.allSettled([PoseAnalyzer.preload(), OpenPalmRecognizer.preload()]).then((results) => {
+    ui.startButton.disabled = false;
+    const bodyModelReady = results[0].status === "fulfilled";
+    const handModelReady = results[1].status === "fulfilled";
+    if (bodyModelReady && handModelReady) {
+      ui.modelReadiness.hidden = true;
+    } else {
+      ui.modelReadiness.textContent = AppLanguage.text("인식 도구를 미리 불러오지 못했어요. 시작하면 다시 시도할게요.");
+    }
+  });
   document.getElementById("restart-button").addEventListener("click", startSession);
   ui.pauseButton.addEventListener("click", () => togglePause());
   ui.endButton.addEventListener("click", endSession);
@@ -168,12 +182,11 @@ function setup() {
 
 function draw() {
   clear();
+  if (analyzer) analyzer.expireStaleResult();
   const videoElement = cameraVideo && (cameraVideo.elt || cameraVideo);
   if (videoElement instanceof HTMLVideoElement
     && videoElement.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
-    const pose = analyzer && analyzer.latestPose
-      ? analyzer.latestPose
-      : latestSnapshot.pose;
+    const pose = analyzer ? analyzer.latestPose : null;
     const visiblePointCount = pose && Array.isArray(pose.keypoints)
       ? pose.keypoints.filter(isVisiblePoint).length
       : 0;

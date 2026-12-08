@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="몸의 신호 — 공부 중 몸의 변화를 살펴보는 인터랙티브 웹앱 프로젝트 기록">
-  <title>몸의 신호 — Documentation</title>
+  <title>기말과제_몸의 신호_Documentation</title>
   <link rel="stylesheet" href="documentation.css">
 </head>
 <body>
@@ -20,9 +20,6 @@
       <p class="hero-line">공부하는 동안, 변하는 나의 몸을 기록하다.</p>
       <p class="hero-deck">자세를 평가하기보다, 학습 중 몸의 변화를 알아차릴 수 있도록 돕는 작은 웹앱.</p>
       <p class="byline">WANG SEN <span>·</span> INTERACTIVE DESIGN 2</p>
-      <div class="hero-art" role="img" aria-label="몸의 신호 프로젝트 대표 화면을 넣을 자리">
-        <span>대표 화면 캡처를 여기에 추가해 주세요</span>
-      </div>
     </header>
 
     <section class="section intro-grid" aria-labelledby="concept-heading">
@@ -80,11 +77,43 @@
     <section class="section" aria-labelledby="screens-heading">
       <p class="section-index">04 / SELECTED SCREENS</p>
       <h2 id="screens-heading">화면과 사용 흐름</h2>
-      <p class="section-lead">실제 앱에서 캡처한 화면을 아래 자리에 넣어 주세요. 시작 화면, 실시간 자세 기록 화면, 종료 보고서 화면을 우선 추천한다.</p>
+      <p class="section-lead">실제 앱 화면과 기능을 연결해 살펴본다. 점이 찍힌 위치와 연결선 끝에 놓인 설명을 함께 보면 각 기능을 확인할 수 있다. 학습 결과 화면에는 요약과 시간에 따른 상태 변화가 담겨 있다.</p>
       <div class="screens-grid">
-        <figure class="screen-slot"><div><strong>01</strong><span>시작 화면 캡처</span></div><figcaption>공부 시간을 고르고 카메라 분석을 시작한다.</figcaption></figure>
-        <figure class="screen-slot"><div><strong>02</strong><span>실시간 화면 캡처</span></div><figcaption>현재 상태와 시간축, 선택형 동행 모드를 보여 준다.</figcaption></figure>
-        <figure class="screen-slot"><div><strong>03</strong><span>보고서 화면 캡처</span></div><figcaption>한 번의 학습 세션에서 실제 감지한 내용을 요약한다.</figcaption></figure>
+        <figure class="screen-callouts">
+          <img src="assets/documentation/screen-01-start.jpg" alt="앱 사용 안내와 학습 시작 버튼이 보이는 시작 화면">
+          <svg class="annotation-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><path d="M 315 160 L 666 160 L 700 105"></path><circle class="target-dot" cx="315" cy="160" r="5"></circle><circle class="note-dot" cx="700" cy="105" r="5"></circle><path d="M 315 304 L 666 304 L 700 246"></path><circle class="target-dot" cx="315" cy="304" r="5"></circle><circle class="note-dot" cx="700" cy="246" r="5"></circle></svg>
+          <figcaption class="screen-notes">
+            <div class="screen-note"><span>01 / 사용 안내</span><h3>처음 사용 안내</h3><p>앱 기능과 시작 전 준비를 한 화면에서 확인한다.</p></div>
+            <div class="screen-note"><span>02 / 학습 시작</span><h3>공부 기록 시작</h3><p>학습을 시작하고, 공부 시간은 학습 화면 오른쪽 위에서 설정한다.</p></div>
+          </figcaption>
+        </figure>
+        <figure class="screen-callouts">
+          <img src="assets/documentation/screen-02-live.jpg" alt="카메라로 몸의 상태를 관찰하고 기록하는 실시간 학습 화면">
+          <svg class="annotation-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><path d="M 535 35 L 666 35 L 700 58"></path><circle class="target-dot" cx="535" cy="35" r="5"></circle><circle class="note-dot" cx="700" cy="58" r="5"></circle><path d="M 224 170 L 666 170 L 700 180"></path><circle class="target-dot" cx="224" cy="170" r="5"></circle><circle class="note-dot" cx="700" cy="180" r="5"></circle><path d="M 250 328 L 666 328 L 700 302"></path><circle class="target-dot" cx="250" cy="328" r="5"></circle><circle class="note-dot" cx="700" cy="302" r="5"></circle></svg>
+          <figcaption class="screen-notes">
+            <div class="screen-note"><span>01 / 집중 시간</span><h3>남은 시간 확인</h3><p>설정한 학습 시간과 남은 시간을 화면 위쪽에서 확인한다.</p></div>
+            <div class="screen-note"><span>02 / 카메라 인식</span><h3>머리·어깨 위치</h3><p>카메라 영상에서 머리와 어깨의 위치를 읽어 몸의 상태 변화를 기록한다.</p></div>
+            <div class="screen-note"><span>03 / 몸으로 조작</span><h3>손바닥으로 멈춤</h3><p>화면 위에 손바닥을 약 2초 유지해 기록을 잠시 멈추거나 다시 시작한다.</p></div>
+          </figcaption>
+        </figure>
+        <figure class="screen-callouts">
+          <img src="assets/documentation/screen-03-summary.jpg" alt="학습 결과 보고서 상단에 총 시간과 몸 상태별 요약을 보여 주는 화면">
+          <svg class="annotation-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><path d="M 300 92 L 666 92 L 700 62"></path><circle class="target-dot" cx="300" cy="92" r="5"></circle><circle class="note-dot" cx="700" cy="62" r="5"></circle><path d="M 500 178 L 666 178 L 700 180"></path><circle class="target-dot" cx="500" cy="178" r="5"></circle><circle class="note-dot" cx="700" cy="180" r="5"></circle><path d="M 305 260 L 666 260 L 700 298"></path><circle class="target-dot" cx="305" cy="260" r="5"></circle><circle class="note-dot" cx="700" cy="298" r="5"></circle></svg>
+          <figcaption class="screen-notes">
+            <div class="screen-note"><span>01 / 전체 요약</span><h3>공부 시간</h3><p>이번 학습에서 공부한 총 시간을 먼저 보여 준다.</p></div>
+            <div class="screen-note"><span>02 / 핵심 기록</span><h3>변화 횟수·지속 상태</h3><p>몸 상태가 바뀐 횟수와 가장 오래 이어진 상태를 확인한다.</p></div>
+            <div class="screen-note"><span>03 / 상태별 결과</span><h3>시간과 비율</h3><p>자연스러운 자세, 기울임, 엎드림, 자리 비움의 기록을 비교한다.</p></div>
+          </figcaption>
+        </figure>
+        <figure class="screen-callouts">
+          <img src="assets/documentation/screen-04-timeline.jpg" alt="같은 학습 결과 보고서 하단의 상태 비율, 시간 변화 그래프와 기록 목록">
+          <svg class="annotation-lines" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><path d="M 185 145 L 666 145 L 700 62"></path><circle class="target-dot" cx="185" cy="145" r="5"></circle><circle class="note-dot" cx="700" cy="62" r="5"></circle><path d="M 488 145 L 666 145 L 700 180"></path><circle class="target-dot" cx="488" cy="145" r="5"></circle><circle class="note-dot" cx="700" cy="180" r="5"></circle><path d="M 500 276 L 666 276 L 700 298"></path><circle class="target-dot" cx="500" cy="276" r="5"></circle><circle class="note-dot" cx="700" cy="298" r="5"></circle></svg>
+          <figcaption class="screen-notes">
+            <div class="screen-note"><span>01 / 상태 비율</span><h3>시간을 비율로 보기</h3><p>도넛 차트로 인식된 각 몸 상태가 차지한 시간을 비교한다.</p></div>
+            <div class="screen-note"><span>02 / 상태 변화</span><h3>시간 흐름 그래프</h3><p>학습 중 상태가 언제 바뀌었는지 시간축에서 확인한다.</p></div>
+            <div class="screen-note"><span>03 / 기록 구간</span><h3>세부 기록</h3><p>상태별 시작·종료 시각과 이어진 시간을 차례로 보여 준다.</p></div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -103,8 +132,8 @@
     <section class="section video-section" aria-labelledby="video-heading">
       <p class="section-index">06 / REAL USE VIDEO</p>
       <h2 id="video-heading">실제 공부 장면과 화면 기록</h2>
-      <p>기존 1분 26초 영상은 앱 화면 녹화 중심이다. 제출용 영상에는 제3자 시점으로 동생과 책상, 노트북을 보여 주는 장면과 동생의 시점에서 손동작·앱 조작을 자세히 보여 주는 장면, 앱 화면 녹화를 번갈아 편집해 실제 사용 상황이 드러나게 한다. 편집본을 온라인에 올리고 열리는 링크를 연결한다.</p>
-      <div class="video-slot"><strong>실사용 영상 링크를 여기에 추가해 주세요</strong><span>외부 시점의 사용 장면 + 화면 녹화 · 편집본</span></div>
+      <p>실사용 영상은 제3자 시점의 실제 사용 장면, 동생의 조작 장면, 앱 화면 녹화를 교차 편집해 동생이 공부하는 상황과 앱의 반응을 보여 준다.</p>
+      <div class="video-slot"><iframe src="https://www.youtube-nocookie.com/embed/Xk2HBTCP0nk" title="실사용 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="video-link" href="https://youtu.be/Xk2HBTCP0nk" target="_blank" rel="noopener noreferrer">실사용 영상 보기 · YouTube</a></div>
     </section>
 
     <section class="section limits-grid" aria-labelledby="limits-heading">
@@ -119,10 +148,6 @@
     </section>
 
     <p class="source-note">캐릭터 애니메이션 출처: <a href="https://store.line.me/stickershop/product/25580718/zh-Hant">LINE STORE 「奶龍官方新春貼圖」</a> · ©Nailoong / Licensed by Medialink.</p>
-
-    <aside class="draft-banner" role="status">
-      제출 전 보완 필요: 시작·실시간·보고서 화면 캡처 3장, 피드백 요약 사실 확인, 제3자 시점·사용자 시점·앱 화면 녹화를 교차 편집한 실사용 영상 링크, 공개 접근 가능한 웹앱 링크 확인. 모두 반영한 뒤 Documentation을 PDF로 저장하세요.
-    </aside>
 
     <footer class="footer">
       <span>몸의 신호 · WANG SEN · INTERACTIVE DESIGN 2</span>

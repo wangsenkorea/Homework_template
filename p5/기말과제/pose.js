@@ -1,7 +1,25 @@
 (function () {
-  const CONFIDENCE_THRESHOLD = 0.1;
+  let sharedModelPromise = null;
+
+  function loadModel() {
+    if (!sharedModelPromise) {
+      sharedModelPromise = Promise.resolve().then(() => ml5.bodyPose("MoveNet", {
+        modelType: "SINGLEPOSE_LIGHTNING",
+        enableSmoothing: true,
+        minPoseScore: 0.3,
+        flipped: false
+      })).catch((error) => {
+        sharedModelPromise = null;
+        throw error;
+      });
+    }
+    return sharedModelPromise;
+  }
+
+  const CONFIDENCE_THRESHOLD = 0.35;
   const BASELINE_DURATION_MS = 5000;
   const MIN_BASELINE_SAMPLES = 12;
+  const STALE_RESULT_MS = 1500;
   const MOVE_NET_SKELETON = [
     [0, 1], [0, 2], [1, 3], [2, 4], [5, 6], [5, 7], [7, 9],
     [6, 8], [8, 10], [5, 11], [6, 12], [11, 12], [11, 13],
@@ -36,6 +54,7 @@
       this.stopped = false;
       this.connections = [];
       this.latestPose = null;
+      this.lastResultAt = 0;
       this.snapshot = { kind: "loading", pose: null, baselineReady: false };
       this.baselineSamples = [];
       this.calibrationStartedAt = null;
@@ -51,14 +70,10 @@
       this.videoWidth = video.width || videoElement.videoWidth || 640;
       this.videoHeight = video.height || videoElement.videoHeight || 480;
       this.referenceScale = Math.max(24, this.videoWidth * 0.1);
-      const model = await ml5.bodyPose("MoveNet", {
-        modelType: "SINGLEPOSE_LIGHTNING",
-        enableSmoothing: true,
-        minPoseScore: 0.1,
-        flipped: false
-      });
+      const model = await loadModel();
       if (this.stopped) return;
       this.model = model;
+      this.lastResultAt = performance.now();
       this.model.detectStart(video, (results) => this.receive(results));
       const skeleton = typeof this.model.getSkeleton === "function"
         ? this.model.getSkeleton()
@@ -72,6 +87,7 @@
     }
 
     receive(results) {
+      this.lastResultAt = performance.now();
       const poses = Array.isArray(results)
         ? results
         : results && Array.isArray(results.keypoints)
@@ -79,15 +95,17 @@
           : [];
       const pose = poses[0] || null;
       if (pose && Array.isArray(pose.keypoints)) this.normalizeCoordinates(pose);
-      this.latestPose = pose;
+      this.latestPose = null;
 
       if (!pose) {
         this.snapshot = { kind: "missing", pose: null, baselineReady: this.baselineReady };
       } else {
         const features = this.getFeatures(pose);
         if (!features) {
-          this.snapshot = { kind: "incomplete", pose, baselineReady: this.baselineReady };
+          // Scattered high-confidence points on furniture should not count as a person.
+          this.snapshot = { kind: "missing", pose: null, baselineReady: this.baselineReady };
         } else {
+          this.latestPose = pose;
           this.updateBaseline(features);
           this.snapshot = {
             kind: this.classify(features),
@@ -97,6 +115,15 @@
         }
       }
 
+      this.onUpdate(this.snapshot);
+    }
+
+    expireStaleResult(now = performance.now()) {
+      if (this.stopped || !this.lastResultAt || now - this.lastResultAt <= STALE_RESULT_MS) return;
+      this.lastResultAt = now;
+      this.latestPose = null;
+      if (this.snapshot.kind === "missing" && !this.snapshot.pose) return;
+      this.snapshot = { kind: "missing", pose: null, baselineReady: this.baselineReady };
       this.onUpdate(this.snapshot);
     }
 
@@ -116,6 +143,7 @@
 
     getFeatures(pose) {
       if (!Array.isArray(pose.keypoints)) return null;
+      if (Number.isFinite(pose.score) && pose.score < 0.3) return null;
       const facePoints = [
         pointFor(pose, "nose", 0),
         pointFor(pose, "left_eye", 1),
@@ -129,7 +157,29 @@
       const rightShoulder = pointFor(pose, "right_shoulder", 6);
       const leftHip = pointFor(pose, "left_hip", 11);
       const rightHip = pointFor(pose, "right_hip", 12);
-      if (!head || (!leftShoulder && !rightShoulder)) return null;
+      // Require a recognizable upper-body cluster: multiple face points, both
+      // shoulders, and six upper-body points. Sparse background guesses are rejected.
+      const upperBodyPointCount = pose.keypoints
+        .slice(0, 11)
+        .filter((point) => confidenceOf(point) >= CONFIDENCE_THRESHOLD).length;
+      if (facePoints.length < 2
+        || !leftShoulder
+        || !rightShoulder
+        || upperBodyPointCount < 6) return null;
+
+      const shoulderWidth = Math.hypot(
+        rightShoulder.x - leftShoulder.x,
+        rightShoulder.y - leftShoulder.y
+      );
+      const shoulderCenter = {
+        x: (leftShoulder.x + rightShoulder.x) / 2,
+        y: (leftShoulder.y + rightShoulder.y) / 2
+      };
+      const headToShoulder = Math.hypot(head.x - shoulderCenter.x, head.y - shoulderCenter.y);
+      if (shoulderWidth < this.videoWidth * 0.06
+        || shoulderWidth > this.videoWidth * 0.65
+        || headToShoulder < this.videoHeight * 0.025
+        || headToShoulder > this.videoHeight * 0.48) return null;
 
       const shoulder = leftShoulder && rightShoulder
         ? { x: (leftShoulder.x + rightShoulder.x) / 2, y: (leftShoulder.y + rightShoulder.y) / 2 }
@@ -139,9 +189,6 @@
         : leftHip || rightHip;
       const torsoLength = hip
         ? Math.hypot(hip.x - shoulder.x, hip.y - shoulder.y)
-        : 0;
-      const shoulderWidth = leftShoulder && rightShoulder
-        ? Math.hypot(rightShoulder.x - leftShoulder.x, rightShoulder.y - leftShoulder.y)
         : 0;
       const scale = Math.max(24, torsoLength || shoulderWidth || this.referenceScale);
 
@@ -215,5 +262,6 @@
     }), { x: 0, y: 0 });
   }
 
+  PoseAnalyzer.preload = loadModel;
   window.PoseAnalyzer = PoseAnalyzer;
 })();

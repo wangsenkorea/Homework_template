@@ -22,7 +22,7 @@
         position: fixed;
         top: 0;
         left: 0;
-        width: 100px;
+        width: 250px;
         height: 100%;
         padding: 20px;
         box-sizing: border-box;
@@ -30,17 +30,27 @@
       }
       #menu a {
         display: block;
-        margin-bottom: 10px;
+        margin: 4px 0;
+        padding: 7px 9px;
+        border-radius: 8px;
         cursor: pointer;
-        color: blue;
+        color: #465e4c;
+        font-size: 13px;
+        line-height: 1.45;
+        text-decoration: none;
+        overflow-wrap: anywhere;
       }
-      /* iframe 영역: 메뉴(100px)를 뺀 나머지 화면 전체 */
+      #menu a:hover { background: #eef2ec; }
+      .menu-group { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e4e9e2; }
+      .menu-group-title { padding: 5px 9px; color: #273229; font-size: 13px; font-weight: 700; }
+      #menu a.menu-nested { margin-left: 8px; font-size: 12px; }
+      /* iframe 영역: 메뉴(250px)를 뺀 나머지 화면 전체 */
       #stage {
         position: fixed;
         top: 0;
         right: 0;
         bottom: 0;
-        left: 100px;
+        left: 250px;
         overflow: hidden;
       }
       #viewer {
@@ -59,8 +69,11 @@
       <a onclick="loadHomework('p5/p5/소과제1')">소과제1 Dynamic Balance</a>
       <a onclick="loadHomework('p5/소과제2')">소과제2</a>
       <a onclick="loadHomework('p5/중간과제')">중간과제</a>
-      <a onclick="loadHomework('p5/기말과제')">기말과제_몸의 신호</a>
-      
+      <div class="menu-group">
+        <div class="menu-group-title">기말과제</div>
+        <a class="menu-nested" onclick="loadHomework('p5/기말과제')">기말과제_몸의 신호</a>
+        <a class="menu-nested" onclick="loadHomework('p5/기말과제/documentation.html')">기말과제_몸의 신호_Documentation</a>
+      </div>
     </div>
 
     <div id="stage">
@@ -69,9 +82,10 @@
     </div>
 
     <script>
-      // 메뉴 클릭 시 iframe에 해당 폴더의 index.html을 불러옴
-      function loadHomework(folderName) {
-        document.getElementById("viewer").src = folderName + "/index.html";
+      // 폴더 경로에는 index.html을 붙이고, 독립 페이지에는 지정 파일을 직접 연다.
+      function loadHomework(path) {
+        const target = path.toLowerCase().endsWith(".html") ? path : path + "/index.html";
+        document.getElementById("viewer").src = target;
       }
     </script>
   </body>

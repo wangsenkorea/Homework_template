@@ -1,4 +1,18 @@
 (function () {
+  let sharedModelPromise = null;
+
+  function loadModel() {
+    if (!sharedModelPromise) {
+      sharedModelPromise = Promise.resolve()
+        .then(() => ml5.handPose({ flipped: true, maxHands: 1, modelType: "lite" }))
+        .catch((error) => {
+          sharedModelPromise = null;
+          throw error;
+        });
+    }
+    return sharedModelPromise;
+  }
+
   const CONFIDENCE_THRESHOLD = 0.25;
   const KEYPOINTS = {
     wrist: ["wrist", 0],
@@ -28,7 +42,7 @@
     }
 
     async start(video) {
-      const model = await ml5.handPose({ flipped: true, maxHands: 1, modelType: "lite" });
+      const model = await loadModel();
       if (this.stopped) return;
       this.model = model;
       this.model.detectStart(video, (results, error) => {
@@ -124,5 +138,6 @@
     return Math.hypot(first.x - second.x, first.y - second.y);
   }
 
+  OpenPalmRecognizer.preload = loadModel;
   window.OpenPalmRecognizer = OpenPalmRecognizer;
 })();

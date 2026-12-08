@@ -6,7 +6,7 @@
     natural: 650,
     slouch: 650,
     lie: 650,
-    away: 8000,
+    away: 2000,
     unknown: 1800,
     analysis: 0
   };

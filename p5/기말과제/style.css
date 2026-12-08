@@ -1160,9 +1160,9 @@ input:focus-visible + .toggle-track {
   background: radial-gradient(ellipse at 50% 46%, #fffef6 0, #fff9e9 43%, #edf4e9 100%);
 }
 .companion-view[hidden] { display: none; }
-.mini-companion { position:fixed; z-index:8; left:clamp(12px,2vw,24px); bottom:clamp(12px,2vw,24px); display:flex; align-items:flex-end; gap:8px; pointer-events:none; }
+.mini-companion { position:fixed; z-index:8; left:clamp(12px,2vw,24px); bottom:clamp(18px,2.6vw,30px); display:flex; align-items:flex-end; gap:8px; pointer-events:none; }
 .mini-companion[hidden] { display:none; }
-.mini-companion-character { position:relative; width:74px; flex:0 0 74px; transform-origin:50% 100%; }
+.mini-companion-character { position:relative; width:82px; flex:0 0 82px; transform-origin:50% 100%; }
 .nailong-image { display:block; width:100%; height:auto; object-fit:contain; }
 .mini-companion-bubble { max-width:min(220px,58vw); margin:0 0 16px; padding:9px 13px; border-radius:16px 16px 16px 4px; background:#fffefa; box-shadow:0 5px 18px #27332d16; color:#536552; font-size:13px; line-height:1.45; opacity:0; transform:translateY(5px); transition:opacity .22s,transform .22s; }
 .mini-companion-bubble.visible { opacity:1; transform:translateY(0); }
@@ -1192,7 +1192,7 @@ input:focus-visible + .toggle-track {
 .companion-exit { background:#f8f4e9; }
 @media (max-width:600px) { .companion-character { width:min(38vh, 78vw); }.companion-bubble { top:12%; }.companion-cloud { opacity:.6; } }
 @media (max-width:600px) { .companion-bottom-bar { flex-wrap:wrap; justify-content:center; }.companion-time-group,.companion-actions { width:100%; justify-content:center; }.companion-small-button { padding:9px 12px; font-size:12px; } }
-@media (max-width:600px) { .mini-companion-character { width:58px;flex-basis:58px; }.mini-companion-bubble { max-width:min(190px,58vw);font-size:12px; } }
+@media (max-width:600px) { .mini-companion-character { width:64px;flex-basis:64px; }.mini-companion-bubble { max-width:min(190px,58vw);font-size:12px; } }
 
 .time-up-dialog { width:min(92vw,520px); max-width:none; padding:0; overflow:visible; border:1px solid #e7e8df; border-radius:26px; background:#fffdf6; color:var(--ink); box-shadow:0 24px 90px #29372938; }
 .time-up-dialog::backdrop { background:#26332955; backdrop-filter:blur(4px); }
