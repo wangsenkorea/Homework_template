@@ -138,16 +138,16 @@ a { color: inherit; }
   .hero-preview figcaption { font-size: 9px; }
   .section { break-inside: avoid; padding: 32px 0; }
   .feature-card,.context-card,.screen-callouts,.video-slot { break-inside: avoid; }
-  .project-link { break-inside: avoid; }
+  .project-link { break-inside: avoid; padding: 18px 0 12px; }
+  .footer { display: none; }
   .screen-callouts { grid-template-columns: minmax(0, 1.65fr) minmax(190px, .8fr); gap: 28px; margin-top: 20px; }
   .screen-note { padding: 12px; }
   .screen-note h3 { font-size: 14px; }
   .screen-note p { font-size: 10px; }
   .annotation-lines { display: block; }
-  .video-slot iframe { height: 360px; }
+  .video-slot iframe { display: none; }
   .video-link { color: #273229; }
-  .print-only { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 12px; }
+  .print-only { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; }
   .print-link a { color: #273229; }
-  .print-link small { color: var(--muted); }
   a { text-decoration: none; }
 }
